@@ -131,42 +131,48 @@ export default function Projects() {
           }
           
           // Layout COMPLETO
-          if (project.size === "full") {
-            return (
-              <motion.div key={project.slug} {...motionProps} className={spanClass}>
-                <Link href={`/proyectos/${project.slug}`} className={`${baseCard} flex h-full flex-col sm:flex-row`}>
-                  <div className="mt-4 flex flex-1 items-center justify-between gap-3 sm:mt-0 sm:pl-5">
-                    <div>
-                      <h3 className="font-serif text-xl font-bold text-vino">
-                        {project.name}
-                      </h3>
-                      <p className="mt-2 max-w-xs text-sm leading-relaxed text-clay">
-                        {project.shortDesc}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full border border-sand px-2.5 py-0.5 text-xs text-clay"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                                      <div className="relative h-40 overflow-hidden rounded-lg sm:h-full sm:w-1/2">
-                    <img
-                      src={project.coverImage}
-                      alt={project.name}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div> <br />
-                    <ArrowBadge />
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          }
+if (project.size === "full") {
+  return (
+    <motion.div key={project.slug} {...motionProps} className={spanClass}>
+      <Link
+        href={`/proyectos/${project.slug}`}
+        className={`${baseCard} flex h-full flex-col sm:flex-row`}
+      >
+        {/* Imagen — ahora hija directa del Link */}
+        <div className="relative h-40 overflow-hidden rounded-lg sm:h-full sm:w-1/2">
+          <img
+            src={project.coverImage}
+            alt={project.name}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        </div>
+
+        {/* Texto — también hija directa del Link */}
+        <div className="mt-4 flex flex-1 items-center justify-between gap-3 sm:mt-0 sm:pl-5">
+          <div>
+            <h3 className="font-serif text-xl font-bold text-vino">
+              {project.name}
+            </h3>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-clay">
+              {project.shortDesc}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-sand px-2.5 py-0.5 text-xs text-clay"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+          <ArrowBadge />
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
 
           // Layout CHICO
           return (
